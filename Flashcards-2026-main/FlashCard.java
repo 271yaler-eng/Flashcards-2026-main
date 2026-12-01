@@ -9,6 +9,7 @@ public class FlashCard
 
         HashMap<String, String> map = new HashMap<String, String>();
 
+        int me = menu();
         
         // Set up file reading   
         String fileName = "Flashcards-2026-main/data/numbers.txt";
@@ -60,7 +61,7 @@ public class FlashCard
             // Interact with user, getting keys and displaying value
             String userKey = scan.nextLine().trim();
 
-            if(userKey.equals("quit"))
+            if(userKey.equalsIgnoreCase("quit"))
             {
                 stop = true;
             }
@@ -83,5 +84,38 @@ public class FlashCard
                 p.close();
             }
         }
+    }
+
+
+    public static int menu()
+    {
+        Scanner s = new Scanner(System.in);
+        boolean m = true;
+        while(m)
+        {
+            System.out.println("-----------------------");
+            System.out.println("MENU: Please type...");
+            System.out.println("1 - Practice: ");
+            System.out.println("2 - Quiz: ");
+            System.out.println("3 - Quit: ");
+            System.out.println("-----------------------");
+            String input = s.nextLine();
+            if(input.equals("1"))
+            {
+                m = false;
+                return 1;
+            }
+            else if(input.equals("2"))
+            {
+                m = false;
+                return 2;
+            }
+            else if(input.equals("3"))
+            {
+                m = false;
+                return 3;
+            }
+        }
+        return -1;
     }
 } 
